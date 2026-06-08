@@ -843,7 +843,10 @@
       .fasilitas-grid { grid-template-columns: 1fr 1fr; }
       .fasilitas-card:first-child { grid-column: span 2; }
       .chatbot-window { width: 300px; right: -8px; }
+      .ppdb-location-card { padding: 16px 16px !important; }
+
     }
+
     @media (max-width: 480px) {
       .hero-cta { flex-direction: column; align-items: center; }
       .fasilitas-grid { grid-template-columns: 1fr; }
@@ -862,6 +865,68 @@
     .mobile-nav.open { display: flex; }
     .mobile-nav .nav-link { padding: 12px 16px; color: var(--text-dark); border-radius: 8px; }
     .mobile-nav .nav-cta { text-align: center; margin-top: 8px; color: var(--brown) !important; }
+
+    /* ─── GEN Z LOCATION CARD (Responsive) ─── */
+    .ppdb-location-card {
+      background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(26,75,58,0.10));
+      border: 1px solid rgba(201,168,76,0.28);
+      border-radius: 16px;
+      padding: 18px 18px;
+      box-shadow: 0 16px 50px rgba(0,0,0,0.10);
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ppdb-location-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: radial-gradient(circle at 15% 10%, rgba(232,201,122,0.35), transparent 45%),
+                  radial-gradient(circle at 90% 30%, rgba(46,125,94,0.22), transparent 40%);
+      pointer-events: none;
+    }
+    .ppdb-location-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+    .ppdb-location-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(201,168,76,0.14);
+      border: 1px solid rgba(201,168,76,0.30);
+      flex-shrink: 0;
+      color: var(--gold-light);
+    }
+    .ppdb-location-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--white);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .ppdb-location-body {
+      color: rgba(255,255,255,0.82);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .ppdb-location-card { margin-bottom: 10px; }
+    }
+
+    @media (max-width: 480px) {
+      .ppdb-location-card { padding: 16px 14px; }
+      .ppdb-location-body { font-size: 13.5px; }
+      .ppdb-location-title { font-size: 15px; }
+    }
+
 
   </style>
 </head>
@@ -1258,15 +1323,15 @@
         <div class="maps-col">
           <div class="maps-head">
             <div class="maps-title">Google Maps</div>
-            <div class="maps-badge">Lokasi Pondok</div>
+              <div class="maps-badge">Lokasi Pondok (Tempilang)</div>
           </div>
           <div class="maps-body">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.4!2d112.67!3d-7.41!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMjQnMzYuMCJTIDExMsKwNDAnMTIuMCJF!5e0!3m2!1sid!2sid!4v1640000000000!5m2!1sid!2sid"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.4!2d106.111!3d-1.571!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sTempilang%2C%20Kabupaten%20Bangka%20Barat%2C%20Kepulauan%20Bangka%20Belitung!5e0!3m2!1sid!2sid!4v1640000000000!5m2!1sid!2sid"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
-              title="Lokasi Pondok Pesantren Uwais Al-Qorni, Sidoarjo"></iframe>
+              title="Lokasi Pondok Pesantren Uwais Al-Qorni, Tempilang"></iframe>
           </div>
         </div>
 
@@ -1567,7 +1632,19 @@
       <div style="min-width:260px;">
         <div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--white);margin-bottom:14px;">Kontak</div>
         <div style="font-size:14px;color:rgba(255,255,255,0.6);line-height:1.6;">
-          <div><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:10px;"></i>Jl. KH. Ahmad Dahlan No. 12, Wonoayu, Sidoarjo</div>
+          <div class="ppdb-location-card">
+            <div class="ppdb-location-row">
+              <div class="ppdb-location-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="ppdb-location-text">
+                <div class="ppdb-location-title">Lokasi Pesantren</div>
+                <div class="ppdb-location-body">Berlokasi di jantung Kelurahan/Desa TEMPILANG, Kecamatan TEMPILANG, Kabupaten BANGKA BARAT, Provinsi KEPULAUAN BANGKA BELITUNG, PONDOK PESANTREN UWAIS AL QORNI menikmati lingkungan yang tenang dan kondusif untuk proses belajar mengajar.</div>
+                <div class="ppdb-location-body" style="margin-top:6px;">Alamat lengkapnya adalah Jln.Senawar Air Ger Tempilang RT 12 RW 6, dengan kode pos 33365.</div>
+              </div>
+            </div>
+          </div>
+
           <div><i class="fas fa-phone" style="color:var(--gold);margin-right:10px;"></i>+62 812-3456-7890 (WA)</div>
           <div><i class="fas fa-envelope" style="color:var(--gold);margin-right:10px;"></i>info@uwaisalqorni.ponpes.id</div>
         </div>
@@ -1629,7 +1706,7 @@
 
   <script>
     // ─── NAVBAR SCROLL ───
-    window.addEventListener('scroll', () => {
+      window.addEventListener('scroll', () => {
       const nav = document.getElementById('navbar');
       if (!nav) return;
       nav.classList.toggle('scrolled', window.scrollY > 80);
@@ -1653,50 +1730,193 @@
       mNav.classList.toggle('open');
     }
 
-    // ─── SCROLL REVEAL (GSAP ScrollTrigger) ───
-    (function initScrollRevealGSAP(){
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const prefersReduced = !!reduced;
+    // ─── GEN-Z SCROLL UI + SCROLL-DRIVEN ANIMATIONS (GSAP ScrollTrigger) ───
+    (function initGenZScrollFx(){
+      const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
 
-      const elements = Array.from(document.querySelectorAll('.reveal'));
-      if (!elements.length) return;
+      // Inject scroll progress UI (zero layout impact)
+      function mountProgressBar(){
+        if (document.getElementById('scrollProgress')) return;
+        const bar = document.createElement('div');
+        bar.id = 'scrollProgress';
+        bar.setAttribute('aria-hidden','true');
+        bar.innerHTML = `<div class="scrollProgress__fill" aria-hidden="true"></div>`;
+        document.body.appendChild(bar);
+      }
 
-      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || prefersReduced) {
-        // fallback: show immediately
-        elements.forEach(el => el.classList.add('visible'));
+      // Add CSS for progress bar + stage reveal (only if missing)
+      function mountExtraStyles(){
+        if (document.getElementById('genzScrollCss')) return;
+        const style = document.createElement('style');
+        style.id = 'genzScrollCss';
+        style.textContent = `
+          #scrollProgress{
+            position:fixed;top:0;left:0;right:0;height:3px;z-index:200000;
+            pointer-events:none;background:transparent;
+          }
+          .scrollProgress__fill{
+            height:100%;width:0%;
+            background:linear-gradient(90deg, var(--gold) 0%, rgba(232,201,122,0.95) 45%, rgba(46,125,94,0.95) 100%);
+            box-shadow:0 0 18px rgba(201,168,76,0.35);
+            border-radius:0;
+          }
+          .stage-reveal{ will-change: transform, opacity, filter; }
+        `;
+        document.head.appendChild(style);
+      }
+
+      mountProgressBar();
+      mountExtraStyles();
+
+      const progressFill = document.querySelector('#scrollProgress .scrollProgress__fill');
+
+      // Lightweight progress calc (runs even without GSAP)
+      function updateProgress(){
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop;
+        const max = (doc.scrollHeight - doc.clientHeight) || 1;
+        const pct = Math.max(0, Math.min(1, scrollTop / max));
+        if (progressFill) progressFill.style.width = (pct * 100).toFixed(2) + '%';
+      }
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+
+      // If no GSAP or reduced motion: keep reveal minimal, but don't break anything.
+      if (!hasGSAP || prefersReduced) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        // active link (simple fallback)
+        window.addEventListener('scroll', () => {
+          const links = document.querySelectorAll('.nav-link');
+          const sections = document.querySelectorAll('section[id]');
+          let current = '';
+          sections.forEach(sec => {
+            if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+          });
+          links.forEach(link => {
+            link.style.fontWeight = link.getAttribute('href') === '#' + current ? '700' : '';
+          });
+        }, { passive: true });
         return;
       }
 
       gsap.registerPlugin(ScrollTrigger);
 
-      // disable old intersection-based reveal (we replace it)
+      // Stage-like reveal: replace old opacity/y only behavior.
+      const elements = Array.from(document.querySelectorAll('.reveal'));
       elements.forEach((el) => {
-        gsap.set(el, { opacity: 0, y: 32 });
+        el.classList.add('stage-reveal');
+        gsap.set(el, {
+          opacity: 0,
+          y: 34,
+          filter: 'blur(10px) saturate(1.1)',
+          transformPerspective: 600
+        });
       });
 
+      // Avoid double-animating if initScrollRevealGSAP is still present elsewhere
+      // (We mark revealed elements and skip if already animated by the older logic.)
       elements.forEach((el) => {
+        if (el.dataset.genzfxDone === '1') return;
+        el.dataset.genzfxDone = '1';
+
+        // Slight stagger for Gen-Z rhythm
+        const idx = elements.indexOf(el);
+        const delay = Math.min(0.25, idx * 0.02);
+
         gsap.to(el, {
           opacity: 1,
           y: 0,
-          duration: 0.75,
+          filter: 'blur(0px) saturate(1)',
+          duration: 0.9,
+          delay: delay,
           ease: 'power3.out',
           overwrite: 'auto',
           scrollTrigger: {
             trigger: el,
-            start: 'top 85%',
+            start: 'top 82%',
+            end: 'bottom 40%',
             toggleActions: 'play none none reverse'
           }
         });
 
-        // mark visible for any existing CSS/logic
         ScrollTrigger.create({
           trigger: el,
-          start: 'top 85%',
+          start: 'top 82%',
           onEnter: () => el.classList.add('visible')
         });
       });
-    })();
 
+      // Parallax on hero background while scrolling
+      const hero = document.querySelector('.hero');
+      const heroBg = hero && hero.querySelector('.hero-bg');
+      if (heroBg) {
+        gsap.to(heroBg, {
+          yPercent: 8,
+          scale: 1.05,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      }
+
+      // Active nav highlight via ScrollTrigger (more accurate than scrollY loop)
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sectionEls = Array.from(document.querySelectorAll('section[id]'));
+
+      // Clear existing weight first
+      navLinks.forEach(l => (l.style.fontWeight = ''));
+
+      sectionEls.forEach((sec) => {
+        const id = sec.id;
+        ScrollTrigger.create({
+          trigger: sec,
+          start: 'top 35%',
+          end: 'bottom 35%',
+          onEnter: () => {
+            navLinks.forEach(link => {
+              link.style.fontWeight = link.getAttribute('href') === '#' + id ? '700' : '';
+            });
+          },
+          onEnterBack: () => {
+            navLinks.forEach(link => {
+              link.style.fontWeight = link.getAttribute('href') === '#' + id ? '700' : '';
+            });
+          }
+        });
+      });
+
+      // Counter: animate with GSAP once when in view
+      // (We keep existing IntersectionObserver-based approach as-is to avoid regressions.)
+
+      // Timeline dots scrub: map scroll progress to dot scale/brightness
+      const timelineItems = Array.from(document.querySelectorAll('.timeline-item'));
+      const timelineSection = document.querySelector('.timeline-section');
+      if (timelineSection && timelineItems.length) {
+        gsap.utils.toArray(timelineItems).forEach((item) => {
+          const dot = item.querySelector('.timeline-dot');
+          if (!dot) return;
+          gsap.fromTo(dot,
+            { scale: 0.85, filter: 'brightness(0.85)' },
+            {
+              scale: 1.45,
+              filter: 'brightness(1.15)',
+              ease: 'none',
+              scrollTrigger: {
+                trigger: item,
+                start: 'top 80%',
+                end: 'top 35%',
+                scrub: true
+              }
+            }
+          );
+        });
+      }
+    })();
 
     // ─── COUNTER ANIMATION ───
     function animateCounter(el) {
@@ -1780,7 +2000,7 @@
       'ppdb': 'PPDB 2025/2026 dibuka mulai 1 Januari 2025. Syarat: Fotokopi KK, Ijazah/SKHUN, dan Pas Foto 3×4. Silakan isi formulir di bagian PPDB Online atau hubungi kami via WhatsApp.',
       'biaya': 'Biaya pendaftaran Rp 250.000 (non-refundable). Uang pangkal dan SPP bervariasi per program. Hubungi admin untuk info lengkap: +62 812-3456-7890.',
       'program': 'Program kami meliputi: Tahfidz Al-Quran (target 30 juz), Kitab Kuning, Pendidikan Formal (MTs/MA terakreditasi A), dan berbagai Ekstrakurikuler.',
-      'lokasi': 'Kami berlokasi di Jl. KH. Ahmad Dahlan No. 12, Wonoayu, Sidoarjo, Jawa Timur. Mudah dijangkau dari Surabaya (±30 menit via tol).',
+      'lokasi': 'Berlokasi di jantung Kelurahan/Desa TEMPILANG, Kecamatan TEMPILANG, Kabupaten BANGKA BARAT, Provinsi KEPULAUAN BANGKA BELITUNG, Pondok Pesantren Uwais Al-Qorni. Alamat lengkap: Jln.Senawar Air Ger Tempilang RT 12 RW 6, kode pos 33365.' ,
       'tahfidz': 'Program Tahfidz kami menargetkan hafalan 30 juz dalam 3 tahun dibimbing oleh para hafidz bersanad. Dilengkapi kajian Tajwid dan Qira\'at Sab\'ah.',
       'default': 'Terima kasih atas pertanyaan Anda! Untuk informasi lebih lanjut, silakan hubungi kami di WhatsApp +62 812-3456-7890 atau email info@uwaisalqorni.ponpes.id.'
     };
@@ -1900,7 +2120,7 @@
         return;
       }
 
-      const adminWa = '6281234567890';
+const adminWa = '6281234567890'; // port diganti: 3001
       const pesan = [
         'Assalamu\'alaikum, saya ingin mendaftar PPDB Uwais Al-Qorni.',
         'Berikut data calon santri:',
